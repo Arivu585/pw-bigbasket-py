@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+{% block body %}
+	<nav aria-label="breadcrumb" class='mt-1'>
+	  <ol class="breadcrumb">
+		<li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+		<li class="breadcrumb-item"><a href="{% url 'view_product' %}">View Product</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Edit Product</li>
+	  </ol>
+	</nav>
+	{% include "flash.html" %}
+	<nav>
+		<div class="nav nav-tabs" id="nav-tab" role="tablist">
+			<a class="nav-link active" href="{% url 'edit_product' pid %}" id="nav-home-tab"  data-toggle="tab" data-target="#nav-edit" type="button" role="tab" aria-controls="nav-home" aria-selected="true">EDIT</a>
+			<a class="nav-link" href="{% url 'edit_image' pid %}">IMAGE</a>
+		</div>
+	</nav>
+	<div class="tab-content mt-3" id="nav-tabContent">
+		<div class="tab-pane fade show active" id="nav-edit" role="tabpanel" aria-labelledby="nav-home-tab">
+			<div class='card bg-light mt-1'>
+				<div class='card-body'>
+				<form method='post' action="{% url 'edit_product' record.pid %}" autocomplete='off'>
+					{% csrf_token %}
+					<div class='row'>
+						<div class='col-md-6'>
+							<div class="form-group">
+								<label>CATEGORY</label>
+								<select class="form-control" name='cgid'>
+									<option>SELECT</option>
+									{% for row in result %}
+										{% if row.cgid == record.cgid %}
+											<option value='{{row.cgid}}' selected>{{row.cgname}}</option>
+										{% else %}
+											<option value='{{row.cgid}}'>{{row.cgname}}</option>
+										{% endif %}
+									{% endfor %}
+								</select>
+							</div>
+						</div>
+						<div class='col-md-6'>
+							<div class="form-group">
+								<label>NAME</label>
+								<input type="text" name='pname' value='{{record.pname}}' class="form-control">
+							</div>
+						</div>
+					</div>
+					<div class='row'>
+						<div class='col-md-6'>
+							<div class="form-group">
+								<label>PRICE</label>
+								<input type="number" name='price' value='{{record.price}}'  class="form-control">
+							</div>
+						</div>
+						<div class='col-md-6'>
+							<div class="form-group">
+								<label>DESCRIPTION</label>
+								<textarea class="form-control" name='descp'>{{record.descp}}</textarea>
+							</div>
+						</div>
+					</div>
+					<div class='row'>
+						<div class='col-md-12'>
+							<button type="submit" class="btn btn-primary">EDIT PRODUCT</button>
+						</div>
+					</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

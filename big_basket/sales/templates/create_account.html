@@ -1,0 +1,60 @@
+{% extends "user_layout.html" %}
+{% load static %}
+{% include "navbar1.html" %}
+{% block body %}
+
+<div class='container mt-5'>
+	<nav aria-label="breadcrumb" class='mt-5'>
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'index' %}"><i class='fa fa-home pr-2'></i>Home</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Create Account</li>
+  </ol>
+ </nav>
+	
+	
+	<div class='container mb-5'>
+		<div class='row'>
+			<div class='col-md-12'>
+				<h3 class='mt-4 mb-5 text-center font-weight-bold'>Create Your Account</h3>
+				{% include "flash.html" %}
+				<form method='post' autocomplete='off'>
+					{% csrf_token %}
+					<div class='form-group mt-3'>
+						<label class='pl-2 font-weight-bold'>First Name</label>
+						<input type='text' name='fname' class='form-control' required>
+					</div>
+					<div class='form-group mt-3'>
+						<label class='pl-2 font-weight-bold'>Last Name</label>
+						<input type='text' name='lname' class='form-control' required>
+					</div>
+					<div class='form-group mt-3'>
+						<label class='pl-2 font-weight-bold'>Email</label>
+						<input type='text' name='mail' class='form-control' required>
+					</div>
+					<div class='form-group'>
+						<label class='pl-2 font-weight-bold'>Password</label>
+						<input type='password' name='apass' class='form-control' required>
+					</div>
+					<div class='form-group mt-3'>
+						<label class='pl-2 font-weight-bold'>City</label>
+						<input type='text' name='city' class='form-control' required>
+					</div>
+					<div class='form-group mt-3'>
+						<label class='pl-2 font-weight-bold'>Phone No</label>
+						<input type='text' name='phone_no' class='form-control' required>
+					</div><br>
+					<input type='submit' value='submit' class='btn btn-primary btn-block '>
+				</form>
+				<div class='d-flex justify-content-center mt-5'><a href="customer_login" class='font-weight-bold text-dark'>Login</a></div>
+			</div>
+		</div>
+	</div>
+	<br>
+	<br>
+	<br>
+	<br>
+	
+	
+	
+	
+{% endblock %}

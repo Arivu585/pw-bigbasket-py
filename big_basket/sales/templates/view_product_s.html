@@ -1,0 +1,144 @@
+{% extends "layout_s.html" %}
+{% load static  %}
+{% block body %}
+	<div class='row'>
+		<div class='col-md-2  mt-5'>
+			{% for row in image %}
+				<img src='{{ row.image }}' alt='IMAGE' style='height:150px;width:100%;' class='img border border-success mt-1 p-1'>
+			{% endfor %}
+		</div>
+		<div class='col-md-10 mt-5'>
+			<div class='row'>
+				<div class='col-md-12'>
+					<nav aria-label="breadcrumb">
+						<ol class="breadcrumb">
+							<li class="breadcrumb-item"><a href="/index">Home</a></li>
+							
+							<li class="breadcrumb-item active" aria-current="page">View Products</li>
+						</ol>
+					</nav>
+				</div>
+			</div>
+			<div class='row'>
+				<div class='col-md-4 mt-2'>
+					<img src='{{first}}' alt='IMAGE' class='out border border-success p-1' style='height:250px;width:100%;'>
+				</div>
+				
+				<div class='col-md-8  mt-5'>
+					<h3>{{product.pname}}</h3>
+					<p>{{cate.cgname}}</p>
+					<h5>&#8377 {{product.price}}</h5>
+					<div class='row'>
+						<div class='col-md-6'>
+							<form method='post' action='' >
+								{% csrf_token %}
+								<input type='submit' class='btn btn-danger btn-lg pl-5 pr-5 mt-3' value='Add to Cart'>
+								<a href="" class='btn btn-outline-dark btn-lg pl-5 pr-5 mt-3'><i class='fa fa-archive pr-2'></i>Save for Later</a>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class='row mt-2 mb-2'>
+				<div class='col-md-12'>
+					<nav>
+						<div class="nav nav-tabs" id="nav-tab" role="tablist">
+							<button class="nav-link active" id="nav-home-tab" data-toggle="tab" data-target="#nav-descrip" type="button" role="tab" aria-controls="nav-home" aria-selected="true">DESCTIPTION</button>
+							<button class="nav-link" id="nav-profile-tab" data-toggle="tab" data-target="#nav-review" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">REVIEW</button>
+						</div>
+					</nav>
+					
+					<div class="tab-content mt-3" id="nav-tabContent">
+						<div class="tab-pane fade show active" id="nav-descrip" role="tabpanel" aria-labelledby="nav-home-tab">
+							<p class='text-justify'>{{product.descp}}</p>
+						</div>
+						<div class="tab-pane fade" id="nav-review" role="tabpanel" aria-labelledby="nav-profile-tab">
+							<div class='row'>
+								<div class='col-md-6'>
+									<p class='text-justify'>PRODUCT REVIEWS</p>
+								</div>
+								<div class='col-md-6'>
+									<form method='POST'>
+										<p class='text-justify'>ADD REVIEW</p>
+										<div class='row form-group'>
+											<div class='col-md-8 d-flex'>
+												<label>NAME</label>&nbsp;
+												<input class='form-control' name='rname' required>
+											</div>
+										</div>
+										<div class='row form-group['>
+											<div class='col-md-8 d-flex'>
+												<label>REVIEW</label>&nbsp;
+												<textarea class='form-control' name='review' required></textarea>
+											</div>
+										</div>
+										<div class='row form-group'>
+											<div class='col-md-8'>
+												<label>Rating : </label>
+												<i class="fa fa-star star" aria-hidden="true" value='1'></i>
+												<i class="fa fa-star star" aria-hidden="true" value='2'></i>
+												<i class="fa fa-star star" aria-hidden="true" value='3'></i>
+												<i class="fa fa-star star" aria-hidden="true" value='4'></i>
+												<i class="fa fa-star star" aria-hidden="true" value='5'></i>
+											</div>
+											<input type='hidden' id='rating' name='star' >
+										</div>
+										<div class='row'>
+											<input class='btn btn-primary' name='submit2' type='submit' value='ADD REVIEW' >
+										</div>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class='row'>
+		<div class='col-md-12'>
+			<div class='row'>
+				<h3 class='mx-auto text-primary'>OUR PRODUCTS</h3>
+			</div>
+			<div class='row'>
+				{% for row in rprod %}
+				<div class='col-md-3 mt-3'>
+					<div class='card'>
+						<a href="{% url 'view_product' row.pid %}" class='a1'>
+							<div class='card-header'>
+								<img src='{{ rimage|getItem:row.pid }}' style='height:250px;width:100%;'>
+							</div>
+							<div class='card-body'>
+								<h6>{{row.pname}}</h6>
+								<p>{{row.cgname}}</p>
+								<p>&#8377 {{row.price}}</p>
+								<a href="{% url 'view_product' row.pid %}" class='btn btn-success btn-sm'>ADD TO CART</a>
+							</div>
+						</a>
+					</div>
+				</div>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+	<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+	<script>
+		$(document).ready(function()
+		{
+			$('.img').click(function()
+			{
+				var a = $(this).attr('src');
+				$('.out').attr('src',a);
+			});
+			$(".star").click(function()
+			{
+				$(".star").removeClass("text-warning");
+				var r = $(this).attr("value");
+				$(this).addClass("text-warning");
+				$(this).prevAll(".star").addClass("text-warning");
+				$("#rating").val(r);
+			});
+		});
+		
+	</script>
+{% endblock %}

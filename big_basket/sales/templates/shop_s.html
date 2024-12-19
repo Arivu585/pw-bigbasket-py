@@ -1,0 +1,34 @@
+{% extends "layout_s.html" %}
+{% load static  %}
+{% block body %}
+	<h3 class='text-center text-primary mt-5'>OUR PRODUCTS</h3>
+	<div class='row'>
+		
+		<style>
+		.a1:hover
+		{
+			text-decoration:none;
+			cursor:default;
+		}
+		</style>
+		
+		{% for row in product %}
+			<div class='col-md-3 mt-3'>
+				<div class='card'>
+					<a href="{% url 'view_product' row.pid %}" class='a1'>
+					<div class='card-header'>
+						<img src='{{ image|getItem:row.pid }}' style='height:250px;width:100%;'>
+					</div>
+					<div class='card-body'>
+						<h6>{{row.pname}}</h6>
+						<p>{{row.cgname}}</p>
+						<p>&#8377 {{row.price}}</p>
+						<a href="{% url 'view_product' row.pid %}" class='btn btn-success btn-sm'>ADD TO CART</a>
+					</div>
+					</a>
+				</div>
+			</div>
+		{% endfor %}
+		
+	</div>
+{% endblock %}

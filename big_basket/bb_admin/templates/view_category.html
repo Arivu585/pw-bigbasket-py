@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block body %}
+	<nav aria-label="breadcrumb" class='mt-1'>
+	  <ol class="breadcrumb">
+		<li class="breadcrumb-item"><a href="index">Home</a></li>
+		<li class="breadcrumb-item active" aria-current="page">View Category</li>
+	  </ol>
+	</nav>
+	{% include "flash.html" %}
+	<div class='card bg-light mt-1'>
+		<div class='card-body'>
+			<table class='table table-bordered'>
+				<thead class='text-center'>
+					<tr>
+						<th>Sno</th>
+						<th>Category</th>
+						<th>Edit</th>
+						<th>Delete</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for row in result %}
+					<tr>
+						<td>{{forloop.counter}}</td>
+						<td>{{row.cgname}}</td>
+						<td class='text-center'><a href='edit_category/{{row.cgid}}' class='btn btn-warning btn-sm'>EDIT</a></td>
+						<td class='text-center'><a href='delete_category/{{row.cgid}}' class='btn btn-danger btn-sm'>DELETE</a></td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "my_profile.html" %}
+{% load static %}
+{% include "navbar1.html" %}
+{% block body %}
+	
+	<div class='col-md-12 pt-2' style='width:100%;'>
+		<nav aria-label="breadcrumb" class='mt-3'>
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="{% url 'index' %}"><i class='fa fa-home pr-2'></i>Home</a></li>
+				<li class="breadcrumb-item active" aria-current="page">Customer Order Details</li>
+			</ol>
+		</nav>
+	</div>
+	
+	<div class='container'>
+		<div class='row'>
+			<div class='col-md-6'>
+				<h5 class='text-center mb-3'><u>Product Details</u></h5>
+				<table class='table table-bordered table-striped'>
+					<thead>
+						<tr>
+							<th>Product Name</th>
+							<th>Price</th>
+							<th>Quantity</th>
+							<th>Total</th>
+							<th>Image</th>
+						</tr>
+					</thead>
+					
+					<tbody>
+						{% for row in result %}
+							<tr>
+							
+								<td>{{row.pname}}</td>
+								<td>{{row.price}}</td>
+								<td>{{row.qty}}</td>
+								<td>{{row.total}}</td>
+								<td><img src="{{row.image}}" name='img'  style='width:100px;'></td>
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+				
+				<h5 class='text-center mb-3'><u>Order Details</u></h5>
+				<table class='table table-bordered table-striped'>
+					<thead>
+						<tr>
+							<th>Order No</th>
+							<th>Order Date</th>
+							<th>Total Amount</th>
+							<th>Pay Mode</th>
+							<th>Delivery Status</th>
+							
+						</tr>
+					</thead>
+
+					<tbody>
+						{% for row in results %}
+							<tr>
+								<td>{{row.ono}}</td>
+								<td>{{row.odate}}</td>
+								<td>{{row.total_amt}}</td>
+								<td>{{row.pay_mode}}</td>
+								<td>{{row.dstatus}}</td>
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+			
+			<div class='col-md-6'>
+				<h5 class='text-center mb-3'><u>Customer Details</u></h5>
+				<table class='table table-bordered table-striped'>
+					
+					<tbody>
+							<tr>
+								<th>Name</th>
+								<td>{{details.name}}</td>
+							</tr>
+							<tr>
+								<th>Mail Id</th>
+								<td>{{details.mail}}</td>
+							</tr>
+							<tr>
+								<th>Phone No</th>
+								<td>{{details.phone_no}}</td>
+							</tr>
+							<tr>
+								<th>Landmark</th>
+								<td>{{details.landmark}}</td>
+							</tr>
+							<tr>
+								<th>Address</th>
+								<td>{{details.address}}</td>
+							</tr>
+							<tr>
+								<th>City</th>
+								<td>{{details.city}}</td>
+							</tr>
+							<tr>
+								<th>State</th>
+								<td>{{details.state}}</td>
+							</tr>
+							<tr>
+								<th>Pincode</th>
+								<td>{{details.pincode}}</td>
+							</tr>
+							<tr>
+								<th>Country</th>
+								<td>{{details.country}}</td>
+							</tr>
+							
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div><hr>
+
+
+
+
+{% endblock %}

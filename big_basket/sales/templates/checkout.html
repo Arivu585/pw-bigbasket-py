@@ -1,0 +1,106 @@
+{% extends "user_layout.html" %}
+{% load static %}
+{% include "navbar1.html" %}
+{% block body %}
+
+<div class='container mt-5'>
+	<nav aria-label="breadcrumb" class='mt-5'>
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="{% url 'index' %}"><i class='fa fa-home pr-2'></i>Home</a></li>
+			<li class="breadcrumb-item active" aria-current="page">Checkout</li>
+		</ol>
+	</nav>
+</div>
+
+<div class='container mb-5'>
+<form method='post' autocomplete='off'>
+	{% csrf_token %}
+	<div class='row'>
+		<div class='col-md-6'>
+			<h3 class='mt-4 font-weight-bold'>Delivery Address</h3><hr class='mb-5'>
+				{% include "flash.html" %}
+					
+					<div class='row'>
+						<div class='col-md-6 form-group'>
+							<label class='pl-2 font-weight-bold'>Name</label>
+							<input type='text' name='name' value='{{info.name}}' class='form-control' required>
+						</div>
+						<div class='col-md-6 form-group pl-3'>
+							<label class='pl-2 font-weight-bold'>Email</label>
+							<input type='text' name='mail' value='{{info.mail}}' class='form-control' required>
+						</div>
+					</div>
+					<div class='form-group mt-3'>
+						<label class='pl-2 font-weight-bold'>Password</label>
+						<input type='password' name='password' value='{{info.password}}' class='form-control' required>
+					</div>
+					<div class='form-group mt-3'>
+						<label class='pl-2 font-weight-bold'>Phone No</label>
+						<input type='text' name='phone_no' value='{{info.phone_no}}' class='form-control' required>
+					</div>
+					<div class='form-group mt-3'>
+						<label class='pl-2 font-weight-bold'>Land Mark</label>
+						<input type='text' name='landmark' value='{{info.landmark}}' class='form-control' required>
+					</div>
+					<div class='form-group mt-3'>
+						<label class='pl-2 font-weight-bold'>Address</label>
+						<input type='text' name='address' value='{{info.address}}' class='form-control' required>
+					</div>
+					<div class='row'>
+						<div class='col-md-6 form-group'>
+							<label class='pl-2 font-weight-bold'>Town / City</label>
+							<input type='text' name='city' value='{{info.city}}' class='form-control' required>
+						</div>
+						<div class='col-md-6 form-group pl-3'>
+							<label class='pl-2 font-weight-bold'>State</label>
+							<input type='text' name='state' value='{{info.state}}' class='form-control' required>
+						</div>
+					</div>
+					<div class='row'>
+						<div class='col-md-6 form-group'>
+							<label class='pl-2 font-weight-bold'>Pincode</label>
+							<input type='text' name='pincode' value='{{info.pincode}}' class='form-control' required>
+						</div>
+						<div class='col-md-6 form-group pl-3'>
+							<label class='pl-2 font-weight-bold'>Country</label>
+							<input type='text' name='country' value='{{info.country}}' class='form-control' required>
+						</div>
+					</div>
+				
+					<div style='float:right;' class='mt-5'><input type='submit' value='submit' class='btn btn-lg btn-success'></div>
+				
+			
+		</div>
+		
+		<div class='col-md-6'>
+			<h3 class='mt-4 font-weight-bold'>Payment Summary</h3><hr class='mb-5'>
+			<h6 class='mt-5'>Products</h6><hr>
+			{% for row in items %}
+				<p>{{items|getPname:row}}<span style='float:right;'>₹{{items|getPrice:row}}</span></p>
+			{% endfor %}
+			<hr>
+			<p>subtotal : <span style='float:right;' >₹ {{total}} </span></p>
+			<p>Shipping :<span style='float:right;'>₹ 0.00</span></p>
+			<hr>
+			<p class='font-weight-bold'>Total<span style='float:right;'>₹ {{total}} </span></p>
+			
+			<div class="form-check">
+				<label class="form-check-label">
+					<input type="radio" class="form-check-input" name="pay_mode" checked value='cod'>Cash On Delivery
+				</label>
+			</div><hr>
+			<div class="form-check">
+				<label class="form-check-label">
+					<input type="radio" class="form-check-input" name="pay_mode" value='online'>Online
+				</label>
+			</div><hr>
+			
+		</div>
+	</div>
+</form>
+</div>
+	
+	
+
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "my_profile.html" %}
+{% load static %}
+{% include "navbar1.html" %}
+{% block body %}
+	
+	<div class='col-md-12 pt-2' style='width:100%;'>
+		<nav aria-label="breadcrumb" class='mt-3'>
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="{% url 'index' %}"><i class='fa fa-home pr-2'></i>Home</a></li>
+				<li class="breadcrumb-item active" aria-current="page">Customer Orders</li>
+			</ol>
+		</nav>
+	</div>
+		
+	<table class='table table-bordered table-striped'>
+		<thead>
+			<tr>
+				<th>Order No</th>
+				<th>Order Date</th>
+				<th>Total Amount</th>
+				<th>Pay Mode</th>
+				<th>Delivery Status</th>
+				<th>More Details</th>
+			</tr>
+		</thead>
+		
+		<tbody>
+			{% for row in result %}
+				<tr>
+					<td>{{row.ono}}</td>
+					<td>{{row.odate}}</td>
+					<td>{{row.total_amt}}</td>
+					<td>{{row.pay_mode}}</td>
+					<td>{{row.dstatus}}</td>
+					<td><a href="{% url 'customer_order_details' row.ono %}" class='btn btn-primary btn-sm'>View Order Details</a></td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+		
+		
+		
+	
+
+
+
+{% endblock %}

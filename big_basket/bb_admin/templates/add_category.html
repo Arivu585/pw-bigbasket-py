@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block body %}
+	<nav aria-label="breadcrumb" class='mt-1'>
+	  <ol class="breadcrumb">
+		<li class="breadcrumb-item"><a href="index">Home</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Add Category</li>
+	  </ol>
+	</nav>
+	{% include "flash.html" %}
+	<div class='card bg-light mt-1'>
+		<div class='card-body'>
+		<form method='post' autocomplete='off'>
+			{% csrf_token %}
+			<div class='row'>
+				<div class='col-md-6'>
+					<div class="form-group">
+						<label>CATEGORY</label>
+						<input type="text" name='cgname' class="form-control">
+					</div>
+				</div>
+			</div>
+			<div class='row'>
+				<div class='col-md-2'>
+					<button type="submit" class="btn btn-primary">ADD CATEGORY</button>
+				</div>
+			</div>
+		</form>
+		</div>
+	</div>
+{% endblock %}

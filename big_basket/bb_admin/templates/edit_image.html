@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block body %}
+	<nav aria-label="breadcrumb" class='mt-1'>
+	  <ol class="breadcrumb">
+		<li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+		<li class="breadcrumb-item"><a href="{% url 'view_product' %}">View Product</a></li>
+		<li class="breadcrumb-item active" aria-current="page">Edit Image</li>
+	  </ol>
+	</nav>
+	{% include "flash.html" %}
+	<nav>
+		<div class="nav nav-tabs" id="nav-tab" role="tablist">
+			<a class="nav-link" href="{% url 'edit_product' pid %}">EDIT</a>
+			<a class="nav-link active" href="{% url 'edit_image' pid %}" id="nav-home-tab"  data-toggle="tab" data-target="#nav-edit" type="button" role="tab" aria-controls="nav-home" aria-selected="true">IMAGE</a>
+		</div>
+	</nav>
+	<div class="tab-content mt-3" id="nav-tabContent">
+		<div class="tab-pane fade show active" id="nav-edit" role="tabpanel" aria-labelledby="nav-home-tab">
+			<div class='card bg-light mt-1'>
+				<div class='card-body'>
+				<form method='post' action="{% url 'edit_image' pid %}" enctype='multipart/form-data' autocomplete='off'>
+					{% csrf_token %}
+					<div class='row'>
+						<div class='col-md-6'>
+							<div class="form-group">
+								<label>IMAGE</label>
+								<input type="file" name='pimage' class="form-control" required>
+							</div>
+						</div>
+					</div>
+					<div class='row'>
+						<div class='col-md-12'>
+							<button type="submit" name='submit' class="btn btn-primary">SUBMIT</button>
+						</div>
+					</div>
+					</form>
+				</div>
+			</div>
+			<table class='table table-bordered table-hover table-striped bg-light text-center'>
+				<thead>
+					<tr>
+						<th>Sno</th>
+						<th>IMAGES</th>
+						<th>DELETE</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for row in record %}
+					<tr>
+						<td>{{forloop.counter}}</td>
+						<td><img src='{{row.image}}' style='height:50px;width:50px;'></td>
+						<td><a href="{% url 'delete_image' row.id row.pid %}" class='btn btn-danger btn-sm'>DELETE</a></td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+{% endblock %}
